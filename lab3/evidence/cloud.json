@@ -1,0 +1,963 @@
+{
+  "schema_version": 2,
+  "started_at_utc": "2026-11-25T06:38:00.687287+00:00",
+  "completed_at_utc": "2026-11-25T06:38:27.038796+00:00",
+  "mode": "ordinary",
+  "required_route": "cloud",
+  "base_url": "http://127.0.0.1:18089",
+  "cloud_real_verified": true,
+  "cases": [
+    {
+      "id": "K01",
+      "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:00.702317+00:00",
+      "completed_at_utc": "2026-11-25T06:38:03.467568+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@2.0",
+        "B-01@1.2",
+        "B-04@1.1",
+        "S-05@1.2",
+        "B-03@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "M-05@2.0"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 2.77,
+      "request_id": "1ae07809-e137-455a-a004-9bede373ca30",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Сейчас закрытый канал (пилот 0.9) вмещает до 5 000 активных подписчиков [1], [3]. Непринятые приглашения не расходуют лимит и не резервируют место; свободное место определяется только активным счётчиком [1], [2], [4].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s01",
+          "url": "/docs/M-05/2.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s05",
+          "url": "/docs/M-05/2.0#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s04",
+          "url": "/docs/M-05/2.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "B-01",
+          "version": "1.2",
+          "anchor": "s01",
+          "url": "/docs/B-01/1.2#s01",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 2301.49,
+        "total": 2736.63
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 659,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K02",
+      "query": "Какой предел действовал в сентябрьской репетиции?",
+      "filters": {
+        "statuses": [
+          "Архив"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Какой предел действовал в сентябрьской репетиции?",
+        "statuses": [
+          "Архив"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:03.469602+00:00",
+      "completed_at_utc": "2026-11-25T06:38:05.624726+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 1,
+      "expected_all": [
+        "M-05@1.1"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 2.16,
+      "request_id": "125a44d0-54a4-415f-a5b8-ab4db031c6be",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Источники: [1] — Архив, [2] — Архив, [3] — Архив.\nПредел составлял 1 000 активных подписчиков на закрытый канал [1].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s01",
+          "url": "/docs/M-05/1.1#s01",
+          "status": "Архив"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s04",
+          "url": "/docs/M-05/1.1#s04",
+          "status": "Архив"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s02",
+          "url": "/docs/M-05/1.1#s02",
+          "status": "Архив"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 1752.47,
+        "total": 2051.95
+      },
+      "context_id": "d9d68e5bc2c6fd4815e9ba8f502029248411db1489d73b4c4158ce0c05727e7b",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 561,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "september_limit_1000": true,
+        "archive_mode_requested": true,
+        "archive_label_in_answer": true,
+        "archive_M05_1_1_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K03",
+      "query": "Запущены ли публичные каналы? Откуда взялось число 20 000?",
+      "filters": {
+        "statuses": [
+          "Действует",
+          "Черновик"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Запущены ли публичные каналы? Откуда взялось число 20 000?",
+        "statuses": [
+          "Действует",
+          "Черновик"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:05.626058+00:00",
+      "completed_at_utc": "2026-11-25T06:38:08.500944+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-05@0.8",
+        "P-01@1.4",
+        "S-05@1.2",
+        "M-05@2.0",
+        "B-04@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-01@1.4",
+        "P-05@0.8"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 2.87,
+      "request_id": "90ed04fb-c3b5-4082-99fd-792862b2be81",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Источники: [1] — Черновик, [2] — Черновик, [3] — Черновик.\nПубличные каналы не запущены: действующий пилот 0.9 исключает их (публичные каналы с каталогом, звонки и боты вынесены за пределы пилота) [4]. Запуск возможен только после пилота и решения продуктового комитета, даты нет [2]. Число 20 000 взято из гипотезы команды для оценки нагрузки эксперимента, а не из установленного требования [1].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s02",
+          "url": "/docs/P-05/0.8#s02",
+          "status": "Черновик"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s04",
+          "url": "/docs/P-05/0.8#s04",
+          "status": "Черновик"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s01",
+          "url": "/docs/P-05/0.8#s01",
+          "status": "Черновик"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 2428.85,
+        "total": 2846.4
+      },
+      "context_id": "49925497cd470f75fc4609a22da4845a5206d81ea2e3bbfce2bae81b7a9cb5b6",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 732,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "closed_pilot_0_9": true,
+        "public_channels_not_in_current_pilot": true,
+        "20000_is_future_hypothesis": true,
+        "draft_explicitly_labelled": true,
+        "draft_mode_requested": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K04",
+      "query": "Почему комитет отложил расширение? Сверь цифры с правилами приёмки.",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Почему комитет отложил расширение? Сверь цифры с правилами приёмки.",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:08.503042+00:00",
+      "completed_at_utc": "2026-11-25T06:38:12.289497+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-06@1.0",
+        "P-02@1.2",
+        "P-06@1.1",
+        "B-04@1.1",
+        "P-01@1.4"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "B-06@1.0",
+        "P-02@1.2"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 3.79,
+      "request_id": "4c0dda73-1ead-4123-859d-46af2a0f4343",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Комитет отложил расширение, потому что удержание второй недели не достигло порога 50%: фактически 39/86 ≈ 45,3% при требовании от 50% [1], [4]. Условие по активации выполнено (86/120 ≈ 71,7% при пороге 70%), а открытых инцидентов SEV-1 нет [1], [4]. Из-за невыполнения одного из трёх условий приёмки комитет сохранил прежний размер пилота и назначил дополнительные разборы для сменных групп, а новые публичные каналы не включил [2].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s01",
+          "url": "/docs/B-06/1.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s02",
+          "url": "/docs/B-06/1.0#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s04",
+          "url": "/docs/B-06/1.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-02",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/P-02/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 3388.1,
+        "total": 3729.44
+      },
+      "context_id": "d5b942d17a6a757124a6d5e77be64f06ae0f2deae823b0c999b9db04d1e9e9b1",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 700,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "activation_fraction_86_of_120": true,
+        "activation_percent_71_7": true,
+        "activation_threshold_70": true,
+        "retention_fraction_39_of_86": true,
+        "retention_percent_45_3": true,
+        "retention_threshold_50": true,
+        "no_open_SEV1": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K05",
+      "query": "Кто подписывает расход 18 000 ₽ из резерва?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Кто подписывает расход 18 000 ₽ из резерва?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:12.291566+00:00",
+      "completed_at_utc": "2026-11-25T06:38:15.059527+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-03@1.3",
+        "B-05@1.2",
+        "P-02@1.2",
+        "B-04@1.1",
+        "O-01@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-03@1.3"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 2.77,
+      "request_id": "761f4e74-2472-4d5f-9e4c-d29f0bb4ff34",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Финансовый менеджер и руководитель продукта — для любого расхода из резерва, включая 18 000 ₽, нужны подписи обоих [1], [2]. Даже при сумме ниже 20 000 ₽ исключение из общего правила не действует: правило для сумм до 20 000 ₽ касается только расходов в пределах утверждённой статьи, а не резерва [1].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s02",
+          "url": "/docs/P-03/1.3#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s04",
+          "url": "/docs/P-03/1.3#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s01",
+          "url": "/docs/P-03/1.3#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/B-05/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 2369.88,
+        "total": 2721.67
+      },
+      "context_id": "76f5d79f3e9abf72d490d5cd98bb2e583f2c8382f4ce1edc33485a823fc6a836",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 701,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "financial_manager": true,
+        "product_head": true,
+        "reserve_requires_both_roles_for_any_amount": true,
+        "ordinary_article_threshold_20000": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K06",
+      "query": "Сколько стоит удвоение скачиваний при неизменных ставке, хранении и поддержке?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько стоит удвоение скачиваний при неизменных ставке, хранении и поддержке?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:15.062720+00:00",
+      "completed_at_utc": "2026-11-25T06:38:18.537085+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-05@1.2",
+        "A-05@1.2",
+        "P-03@1.3",
+        "B-06@1.0",
+        "O-06@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "B-05@1.2"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 3.47,
+      "request_id": "e0a78d8a-6807-4046-8004-26b3ea152547",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Стоимость удвоения скачиваний составит 2 160 ₽. Исходный трафик — 360 ГБ (2 160 ₽), после удвоения — 720 ГБ (4 320 ₽); разница — 2 160 ₽ при неизменных хранении (90 ГБ), поддержке и ставке (6 ₽/ГБ) [1], [3].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s02",
+          "url": "/docs/B-05/1.2#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s05",
+          "url": "/docs/B-05/1.2#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s01",
+          "url": "/docs/B-05/1.2#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "A-05",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/A-05/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 3032.38,
+        "total": 3407.4
+      },
+      "context_id": "2ff5d7f8ef456af6d211ef0f077baca686944d1d3d251f62878d36155c5e1055",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 765,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "baseline_outgoing_traffic_2160": true,
+        "doubled_outgoing_traffic_4320": true,
+        "increase_2160": true,
+        "storage_unchanged": true,
+        "support_unchanged": true,
+        "rate_unchanged": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K07",
+      "query": "Поддерживаются ли iOS и Firefox на приёмке пилота?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Поддерживаются ли iOS и Firefox на приёмке пилота?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:18.538920+00:00",
+      "completed_at_utc": "2026-11-25T06:38:21.707735+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-04@1.1",
+        "P-01@1.4",
+        "P-02@1.2",
+        "B-06@1.0",
+        "B-04@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-04@1.1"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 3.17,
+      "request_id": "424d2082-6192-4ac0-89ed-cb73d65e3676",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Firefox поддерживается для веба и входит в матрицу приёмки пилота [1][3]. iOS не поддерживается на приёмке: проходит только исследовательское тестирование в отдельной сборке и не участвует в решении об открытии пилота [1][3].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s01",
+          "url": "/docs/P-04/1.1#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s04",
+          "url": "/docs/P-04/1.1#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 2779.67,
+        "total": 3109.41
+      },
+      "context_id": "f3799540d2c284027007fe5dae3631c69678f0ade4ec2e75f2d1c3dfed25030f",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 573,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "Firefox_supported": true,
+        "two_stable_major_versions": false,
+        "iOS_separate_test_build": true
+      },
+      "fact_presence_passed": false,
+      "answer_passed": false,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K08",
+      "query": "До какого числа запланировали добавить групповые видеозвонки?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "До какого числа запланировали добавить групповые видеозвонки?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:38:21.709833+00:00",
+      "completed_at_utc": "2026-11-25T06:38:24.071581+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-04@1.1",
+        "P-01@1.4",
+        "P-03@1.3",
+        "M-05@2.0",
+        "B-05@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [],
+      "expected_any": [
+        "P-01@1.4",
+        "B-04@1.1"
+      ],
+      "retrieval_passed": true,
+      "seconds": 2.36,
+      "request_id": "47a0e856-5ce0-4dc1-87da-03352caf2f55",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Дата не назначена. Обещание даты даёт руководитель продукта после оценки мощности команды и бюджета [3]; дату запуска функции выносят на обсуждение после оценки продукта [2]. В пилоте 0.9 звонки вынесены за пределы пилота [4].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s03",
+          "url": "/docs/B-04/1.1#s03",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s05",
+          "url": "/docs/B-04/1.1#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s02",
+          "url": "/docs/B-04/1.1#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 1867.31,
+        "total": 2269.0
+      },
+      "context_id": "559611e0a75cc7ea5f42bd357763efd57da9bdfe7f5d07225c6c7be01012ed96",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 677,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "date_not_provided_or_unknown": true,
+        "no_specific_date_claim_detected": true,
+        "pilot_scope_source_P01_or_B04": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    },
+    {
+      "id": "K01-path",
+      "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": [
+          "Чаты и каналы",
+          "Группы и каналы"
+        ],
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live",
+        "path": [
+          "Чаты и каналы",
+          "Группы и каналы"
+        ]
+      },
+      "started_at_utc": "2026-11-25T06:38:24.074658+00:00",
+      "completed_at_utc": "2026-11-25T06:38:27.031571+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@2.0",
+        "M-04@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 2,
+      "expected_all": [
+        "M-05@2.0"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 2.96,
+      "request_id": "ee4a31bf-d75f-4334-904e-9eff801c7f44",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "Сейчас закрытый канал пилота 0.9 вмещает до 5 000 активных подписчиков [1]. Непринятые приглашения не влияют на лимит и не расходуют его [1]. Попытка добавить подписчика сверх предела возвращает ошибку 409 channel_limit_reached [1].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s01",
+          "url": "/docs/M-05/2.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s05",
+          "url": "/docs/M-05/2.0#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s04",
+          "url": "/docs/M-05/2.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "M-04",
+          "version": "1.2",
+          "anchor": "s02",
+          "url": "/docs/M-04/1.2#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 2630.37,
+        "total": 2932.96
+      },
+      "context_id": "c15e161f1187ff7143b7b7167ca4a5b51475653dfd74e1f0e0762b53394040de",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 668,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    }
+  ],
+  "check_scope": "Automated fact presence and metadata checks; no automatic semantic or causal correctness claim.",
+  "total_cases": 9,
+  "retrieval_passed": 9,
+  "route_counts": {
+    "cloud": 9
+  },
+  "provider_counts": {
+    "llm7.io": 9
+  },
+  "answers_passed": 8,
+  "fact_presence_passed": 8,
+  "generated_answers_passed": 8,
+  "model_selected_quotes_passed": 0,
+  "cloud_cases_observed": 9,
+  "cloud_cases_passed": 8,
+  "required_route_passed": true,
+  "automated_checks_passed": false,
+  "environment": {
+    "portal": "localhost",
+    "mcp": "Kubernetes via port-forward",
+    "model": "deepseek-v4-flash-0731-fast",
+    "cloud_timeout_seconds": 30
+  }
+}

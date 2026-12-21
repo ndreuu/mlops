@@ -1,0 +1,23 @@
+{
+  "pod": "oleinikov-lab3-portal-55db46dfb8-zslh5",
+  "utc": "2026-12-21T16:21:29.762422+00:00",
+  "test": "Gateway.cloud + valid_generated_answer",
+  "synthetic_context": true,
+  "question": "Какой цвет у тестового шара?",
+  "source_1": "У тестового шара синий цвет.",
+  "endpoint": "https://api.llm7.io/v1/chat/completions",
+  "configured_model": "default",
+  "proxy": true,
+  "transport": "Temporary CONNECT via workstation, TLS verified inside portal Pod",
+  "direct_connection": "TLS handshake timeout",
+  "status": 200,
+  "model": "gpt-5.6-terra",
+  "completion_id": "chatcmpl_f1b2c09b124345e39cbd734b88202b0f",
+  "reason": "cloud",
+  "cloud_calls": 1,
+  "local_calls": 0,
+  "elapsed_ms": 3724,
+  "provider": "llm7.io",
+  "answer": "Синий [1]",
+  "valid_citation": true
+}

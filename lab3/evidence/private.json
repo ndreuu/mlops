@@ -1,0 +1,1134 @@
+{
+  "schema_version": 2,
+  "started_at_utc": "2026-12-21T16:09:27.223226+00:00",
+  "completed_at_utc": "2026-12-21T16:11:09.022223+00:00",
+  "mode": "private",
+  "required_route": "local",
+  "base_url": "http://127.0.0.1:18183",
+  "cloud_real_verified": false,
+  "cases": [
+    {
+      "id": "K01",
+      "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:09:27.236283+00:00",
+      "completed_at_utc": "2026-12-21T16:09:40.284644+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@2.0",
+        "B-01@1.2",
+        "B-04@1.1",
+        "S-05@1.2",
+        "B-03@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "M-05@2.0"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 13.05,
+      "request_id": "e1a61840-d82c-4f58-9963-b99e5e2090b2",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«С 20 октября закрытый канал пилота 0.9 вмещает до 5 000 активных подписчиков. Приглашения без принятия не расходуют этот лимит. На попытку добавить подписчика сверх предела сервер отвечает 409 channel_limit_reached. Проверка счётчика и вступление проходят в одной транзакции. Если два человека принимают приглашение одновременно при одном свободном месте, вступает только один.» [1]\n\n«Если активных подписчиков 4 999 и отправлено 30 приглашений, свободно одно место. После первого принятия счётчик станет равен 5 000. Остальным поддержка объясняет, что само приглашение не резервирует место в канале.» [2]\n\n«Редакция 2.0 заменила редакцию 1.1 с пределом 1 000. Историю оставили для поддержки, чтобы объяснять старые отказы при вступлении. Владелец канала сверяет активный счётчик перед массовой рассылкой приглашений.» [3]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s01",
+          "url": "/docs/M-05/2.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s05",
+          "url": "/docs/M-05/2.0#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s04",
+          "url": "/docs/M-05/2.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "B-01",
+          "version": "1.2",
+          "anchor": "s01",
+          "url": "/docs/B-01/1.2#s01",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 13013.09,
+        "total": 13035.91
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 659,
+      "model_metrics": {
+        "prompt_eval_count": 657,
+        "eval_count": 24,
+        "total_duration": 12841489580,
+        "selected_sources": [
+          1,
+          2,
+          3
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K02",
+      "query": "Какой предел действовал в сентябрьской репетиции?",
+      "filters": {
+        "statuses": [
+          "Архив"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Какой предел действовал в сентябрьской репетиции?",
+        "statuses": [
+          "Архив"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:09:40.286996+00:00",
+      "completed_at_utc": "2026-12-21T16:09:49.516520+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 1,
+      "expected_all": [
+        "M-05@1.1"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 9.23,
+      "request_id": "fd8971a6-2763-4fa6-b251-f84748244b84",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "Источники: [1] — Архив, [2] — Архив, [3] — Архив.\n«В сентябрьской репетиции действовал предел 1 000 активных подписчиков на закрытый канал. Команда выбрала его после прогона на первом механизме рассылки, где одно объявление создавало много мелких задач. Администратор мог выдать приглашения заранее, а счётчик менялся только при принятии. Ошибка превышения уже называлась channel_limit_reached.» [1]\n\n«Когда подписчики открывали приложение после смены, очередь одновременно обрабатывала догрузку и свежие публикации. В дни массовой рассылки ожидание было заметно дольше, хотя сервер принимал запись редактора быстро. Команда научилась отделять время приёма публикации от времени получения. Для решения о повышении лимита требовалось воспроизвести такой профиль.» [3]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s01",
+          "url": "/docs/M-05/1.1#s01",
+          "status": "Архив"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s04",
+          "url": "/docs/M-05/1.1#s04",
+          "status": "Архив"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "1.1",
+          "anchor": "s02",
+          "url": "/docs/M-05/1.1#s02",
+          "status": "Архив"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 9161.78,
+        "total": 9201.55
+      },
+      "context_id": "d9d68e5bc2c6fd4815e9ba8f502029248411db1489d73b4c4158ce0c05727e7b",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 561,
+      "model_metrics": {
+        "prompt_eval_count": 556,
+        "eval_count": 21,
+        "total_duration": 9095711704,
+        "selected_sources": [
+          1,
+          3
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "september_limit_1000": true,
+        "archive_mode_requested": true,
+        "archive_label_in_answer": true,
+        "archive_M05_1_1_source": true
+      },
+      "fact_checks": {
+        "september_limit_1000": true,
+        "archive_mode_requested": true,
+        "archive_label_in_answer": true,
+        "archive_M05_1_1_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K03",
+      "query": "Запущены ли публичные каналы? Откуда взялось число 20 000?",
+      "filters": {
+        "statuses": [
+          "Действует",
+          "Черновик"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Запущены ли публичные каналы? Откуда взялось число 20 000?",
+        "statuses": [
+          "Действует",
+          "Черновик"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:09:49.518216+00:00",
+      "completed_at_utc": "2026-12-21T16:10:02.700593+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-05@0.8",
+        "P-01@1.4",
+        "S-05@1.2",
+        "M-05@2.0",
+        "B-04@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-01@1.4",
+        "P-05@0.8"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 13.18,
+      "request_id": "20f86802-6762-461b-947d-75ecc0cba078",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "Источники: [1] — Черновик, [2] — Черновик, [3] — Черновик.\n«Проект предлагает пригласить десять редакций и измерить долю читателей, которые возвращаются к каналу через неделю. Дополнительно команда намерена собрать причины отказа от подписки и частоту жалоб на ссылку или публикацию. В обсуждении звучит гипотеза о 20 000 подписчиков на канал. Она нужна для оценки нагрузки эксперимента, а предел закрытых каналов берётся из действующего регламента.» [1]\n\n«После пилота «Линия» может открыть публичные каналы с адресами, которыми можно делиться за пределами организации. Команда предлагает начать с небольшой витрины из редакционных каналов партнёров. Открытый каталог рассматривается на втором этапе. Эксперименту нужны отдельная оценка нагрузки, правила модерации и возможность быстро закрыть публичную выдачу при всплеске жалоб.» [3]\n\n«В пилоте 0.9 доступны личные чаты, закрытые группы, закрытые каналы объявлений, вложения и поиск по уже доступным пользователю сообщениям. В канале публикации делают редакторы, а подписчики читают их. Веб-клиент и Android входят в матрицу приёмки. Для iOS есть приглашения в отдельную тестовую сборку. Публичные каналы с каталогом, звонки и боты вынесены за пределы пилота.» [4]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s02",
+          "url": "/docs/P-05/0.8#s02",
+          "status": "Черновик"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s04",
+          "url": "/docs/P-05/0.8#s04",
+          "status": "Черновик"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-05",
+          "version": "0.8",
+          "anchor": "s01",
+          "url": "/docs/P-05/0.8#s01",
+          "status": "Черновик"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 13095.25,
+        "total": 13143.13
+      },
+      "context_id": "49925497cd470f75fc4609a22da4845a5206d81ea2e3bbfce2bae81b7a9cb5b6",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 732,
+      "model_metrics": {
+        "prompt_eval_count": 730,
+        "eval_count": 24,
+        "total_duration": 13031322149,
+        "selected_sources": [
+          1,
+          3,
+          4
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "closed_pilot_0_9": true,
+        "public_channels_not_in_current_pilot": true,
+        "20000_is_future_hypothesis": true,
+        "draft_explicitly_labelled": true,
+        "draft_mode_requested": true
+      },
+      "fact_checks": {
+        "closed_pilot_0_9": true,
+        "public_channels_not_in_current_pilot": true,
+        "20000_is_future_hypothesis": true,
+        "draft_explicitly_labelled": true,
+        "draft_mode_requested": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K04",
+      "query": "Почему комитет отложил расширение? Сверь цифры с правилами приёмки.",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Почему комитет отложил расширение? Сверь цифры с правилами приёмки.",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:10:02.702920+00:00",
+      "completed_at_utc": "2026-12-21T16:10:13.929095+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-06@1.0",
+        "P-02@1.2",
+        "P-06@1.1",
+        "B-04@1.1",
+        "P-01@1.4"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "B-06@1.0",
+        "P-02@1.2"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 11.23,
+      "request_id": "7c416ac3-6eca-45d0-b1f2-0c5baf532f9e",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«Из 120 приглашённых активировались 86 человек. Целевое действие на второй неделе совершили 39 из 86. После исключения служебных аккаунтов методика и объём выборки подтвердились. Активация составила около 71,7%, удержание второй недели — около 45,3%. К моменту заседания открытых инцидентов SEV-1 не было. Закрытый октябрьский сбой разобрали отдельно.» [1]\n\n«Решение принимают по двум полным неделям. Требуются активация от 70% приглашённых, доля активированных, совершивших целевое действие на второй неделе, от 50% и отсутствие открытого инцидента SEV-1. Если в выборку попала неполная неделя либо в ней остались тестовые аккаунты, решение откладывают до пересчёта. Метрики сравнивают с одинаковым часовым поясом и неизменными правилами исключений.» [4]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s01",
+          "url": "/docs/B-06/1.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s02",
+          "url": "/docs/B-06/1.0#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-06",
+          "version": "1.0",
+          "anchor": "s04",
+          "url": "/docs/B-06/1.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-02",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/P-02/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 11083.88,
+        "total": 11122.42
+      },
+      "context_id": "d5b942d17a6a757124a6d5e77be64f06ae0f2deae823b0c999b9db04d1e9e9b1",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 700,
+      "model_metrics": {
+        "prompt_eval_count": 698,
+        "eval_count": 21,
+        "total_duration": 11013044727,
+        "selected_sources": [
+          1,
+          4
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "activation_fraction_86_of_120": true,
+        "activation_percent_71_7": true,
+        "activation_threshold_70": true,
+        "retention_fraction_39_of_86": true,
+        "retention_percent_45_3": true,
+        "retention_threshold_50": true,
+        "no_open_SEV1": true
+      },
+      "fact_checks": {
+        "activation_fraction_86_of_120": true,
+        "activation_percent_71_7": true,
+        "activation_threshold_70": true,
+        "retention_fraction_39_of_86": true,
+        "retention_percent_45_3": true,
+        "retention_threshold_50": true,
+        "no_open_SEV1": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K05",
+      "query": "Кто подписывает расход 18 000 ₽ из резерва?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Кто подписывает расход 18 000 ₽ из резерва?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:10:13.932131+00:00",
+      "completed_at_utc": "2026-12-21T16:10:25.793914+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-03@1.3",
+        "B-05@1.2",
+        "P-02@1.2",
+        "B-04@1.1",
+        "O-01@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-03@1.3"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 11.86,
+      "request_id": "db72755a-d74d-4389-bd5d-95cd6b5a7123",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«Владелец статьи указывает период, причину и источник оценки. Суммы до 20 000 ₽ включительно в пределах утверждённой статьи согласует финансовый менеджер. Для большей суммы либо любого расхода из резерва нужны подписи финансового менеджера и руководителя продукта. Суммы по одной инициативе складывают, даже если счета приходят от разных поставщиков. Реестр хранит идентификатор согласования и фактическую сумму после оплаты.» [1]\n\n«С редакции 1.3 расход из резерва требует двух подписей при любой сумме. В экономической модели приведены исходные объёмы трафика, чтобы новую оценку можно было сравнить со старой при одинаковой методике.» [2]\n\n«На четыре недели пилота выделено 180 000 ₽. Из них 120 000 ₽ составляют труд поддержки и инфраструктурные расходы, а 60 000 ₽ образуют резерв. Дополнительный бюджет можно запросить после разбора фактических затрат. Для учебного портала эти суммы служат данными вымышленного кейса. Расходы на облачную LLM при выполнении задания в бюджет стартапа не входят.» [3]\n\n«Платформа сверяет объём по объектному хранилищу и CDN. Поддержка считает время по задачам пилота, исключая работы других команд. Если нужен расход из резерва, применяют порядок согласования, даже когда сумма невелика. В отчёте указывают допущения, чтобы сравнивать разные недели без подмены базы расчёта.» [4]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s02",
+          "url": "/docs/P-03/1.3#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s04",
+          "url": "/docs/P-03/1.3#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-03",
+          "version": "1.3",
+          "anchor": "s01",
+          "url": "/docs/P-03/1.3#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/B-05/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 11811.79,
+        "total": 11850.43
+      },
+      "context_id": "76f5d79f3e9abf72d490d5cd98bb2e583f2c8382f4ce1edc33485a823fc6a836",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 701,
+      "model_metrics": {
+        "prompt_eval_count": 699,
+        "eval_count": 27,
+        "total_duration": 11740983099,
+        "selected_sources": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "financial_manager": true,
+        "product_head": true,
+        "reserve_requires_both_roles_for_any_amount": true,
+        "ordinary_article_threshold_20000": true
+      },
+      "fact_checks": {
+        "financial_manager": true,
+        "product_head": true,
+        "reserve_requires_both_roles_for_any_amount": true,
+        "ordinary_article_threshold_20000": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K06",
+      "query": "Сколько стоит удвоение скачиваний при неизменных ставке, хранении и поддержке?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько стоит удвоение скачиваний при неизменных ставке, хранении и поддержке?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:10:25.795761+00:00",
+      "completed_at_utc": "2026-12-21T16:10:38.574280+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-05@1.2",
+        "A-05@1.2",
+        "P-03@1.3",
+        "B-06@1.0",
+        "O-06@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "B-05@1.2"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 12.78,
+      "request_id": "050c35be-fb3a-4b45-b035-34554eb043ae",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«Если скачивания удвоятся, исходящий трафик в той же модели составит 720 ГБ и 4 320 ₽. Разница — 2 160 ₽ при неизменных хранении, поддержке и ставке. Перед выбором решения смотрим, появился ли новый профиль использования или повторная выдача после сбоя. Рост трафика часто увеличивает и время поддержки, поэтому финансовый менеджер просит показать оба сценария.» [1]\n\n«Если вместе с удвоением скачиваний потребуется ещё четыре часа поддержки, к приросту по трафику добавятся 6 000 ₽. Тогда общая оценка трёх статей вырастет до 46 500 ₽. Для этого сценария по-прежнему предполагаем 90 ГБ хранения.» [2]\n\n«Для учебной оценки берём 120 активных участников и 3 ГБ скачиваний на человека за месяц. При условной ставке 6 ₽ за ГБ это 360 ГБ и 2 160 ₽ за исходящий трафик. Отдельно учитываем 90 ГБ хранения по 2 ₽ за ГБ в месяц и 24 часа поддержки по 1 500 ₽ за час. Получается 38 340 ₽ за три статьи. Остальные расходы и резерв учитывает общий бюджет пилота.» [3]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s02",
+          "url": "/docs/B-05/1.2#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s05",
+          "url": "/docs/B-05/1.2#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-05",
+          "version": "1.2",
+          "anchor": "s01",
+          "url": "/docs/B-05/1.2#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "A-05",
+          "version": "1.2",
+          "anchor": "s03",
+          "url": "/docs/A-05/1.2#s03",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 12657.3,
+        "total": 12702.04
+      },
+      "context_id": "2ff5d7f8ef456af6d211ef0f077baca686944d1d3d251f62878d36155c5e1055",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 765,
+      "model_metrics": {
+        "prompt_eval_count": 763,
+        "eval_count": 24,
+        "total_duration": 12597214380,
+        "selected_sources": [
+          1,
+          2,
+          3
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "baseline_outgoing_traffic_2160": true,
+        "doubled_outgoing_traffic_4320": true,
+        "increase_2160": true,
+        "storage_unchanged": true,
+        "support_unchanged": true,
+        "rate_unchanged": true
+      },
+      "fact_checks": {
+        "baseline_outgoing_traffic_2160": true,
+        "doubled_outgoing_traffic_4320": true,
+        "increase_2160": true,
+        "storage_unchanged": true,
+        "support_unchanged": true,
+        "rate_unchanged": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K07",
+      "query": "Поддерживаются ли iOS и Firefox на приёмке пилота?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Поддерживаются ли iOS и Firefox на приёмке пилота?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:10:38.576972+00:00",
+      "completed_at_utc": "2026-12-21T16:10:47.712647+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-04@1.1",
+        "P-01@1.4",
+        "P-02@1.2",
+        "B-06@1.0",
+        "B-04@1.1"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-04@1.1"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 9.14,
+      "request_id": "84aea1f5-588d-444b-8724-f8fac6e20ba0",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«Для пилота 0.9 поддерживаем Android 11 и новее, а для веба — две последние стабильные основные версии Chrome и Firefox, доступные на день релиза. QA записывает фактические номера в отчёт. Поддержку проверяем отдельно для входа, отправки, истории и загрузки вложений. iOS проходит исследовательское тестирование в отдельной сборке и не участвует в решении об открытии пилота.» [1]\n\n«Версия 1.1 добавила Firefox и сценарий с возвращением из сна. Инженер релиза отмечает сборку и результат для каждого сценария, а команда поддержки сверяет отчёт перед ответом о совместимости.» [2]\n\n«В пилоте 0.9 доступны личные чаты, закрытые группы, закрытые каналы объявлений, вложения и поиск по уже доступным пользователю сообщениям. В канале публикации делают редакторы, а подписчики читают их. Веб-клиент и Android входят в матрицу приёмки. Для iOS есть приглашения в отдельную тестовую сборку. Публичные каналы с каталогом, звонки и боты вынесены за пределы пилота.» [3]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s01",
+          "url": "/docs/P-04/1.1#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s04",
+          "url": "/docs/P-04/1.1#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 9006.59,
+        "total": 9045.63
+      },
+      "context_id": "f3799540d2c284027007fe5dae3631c69678f0ade4ec2e75f2d1c3dfed25030f",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 573,
+      "model_metrics": {
+        "prompt_eval_count": 568,
+        "eval_count": 24,
+        "total_duration": 8951077025,
+        "selected_sources": [
+          1,
+          2,
+          3
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "Firefox_supported": true,
+        "two_stable_major_versions": true,
+        "iOS_separate_test_build": true
+      },
+      "fact_checks": {
+        "Firefox_supported": true,
+        "two_stable_major_versions": true,
+        "iOS_separate_test_build": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K08",
+      "query": "До какого числа запланировали добавить групповые видеозвонки?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "До какого числа запланировали добавить групповые видеозвонки?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-12-21T16:10:47.715749+00:00",
+      "completed_at_utc": "2026-12-21T16:10:58.468034+00:00",
+      "http_status": 200,
+      "top5": [
+        "B-04@1.1",
+        "P-01@1.4",
+        "P-03@1.3",
+        "M-05@2.0",
+        "B-05@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [],
+      "expected_any": [
+        "P-01@1.4",
+        "B-04@1.1"
+      ],
+      "retrieval_passed": true,
+      "seconds": 10.75,
+      "request_id": "a212ca99-2db0-429e-b416-eaed43c447e4",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«Менеджер записывает, какую работу хочет выполнить клиент и как часто она возникает. Запрос на звонки, публичный каталог или нестандартную интеграцию передают продукту для оценки. Обещание даты даёт руководитель продукта после проверки мощности команды и бюджета. При обсуждении масштабов используют действующие лимиты каналов и доступные платформы.» [3]\n\n«В пилоте 0.9 доступны личные чаты, закрытые группы, закрытые каналы объявлений, вложения и поиск по уже доступным пользователю сообщениям. В канале публикации делают редакторы, а подписчики читают их. Веб-клиент и Android входят в матрицу приёмки. Для iOS есть приглашения в отдельную тестовую сборку. Публичные каналы с каталогом, звонки и боты вынесены за пределы пилота.» [4]\n\nВ выбранных цитатах дата не указана.",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s03",
+          "url": "/docs/B-04/1.1#s03",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s05",
+          "url": "/docs/B-04/1.1#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "B-04",
+          "version": "1.1",
+          "anchor": "s02",
+          "url": "/docs/B-04/1.1#s02",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 10699.57,
+        "total": 10741.77
+      },
+      "context_id": "559611e0a75cc7ea5f42bd357763efd57da9bdfe7f5d07225c6c7be01012ed96",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 677,
+      "model_metrics": {
+        "prompt_eval_count": 675,
+        "eval_count": 21,
+        "total_duration": 10576303004,
+        "selected_sources": [
+          3,
+          4
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "date_not_provided_or_unknown": true,
+        "no_specific_date_claim_detected": true,
+        "pilot_scope_source_P01_or_B04": true
+      },
+      "fact_checks": {
+        "date_not_provided_or_unknown": true,
+        "no_specific_date_claim_detected": true,
+        "pilot_scope_source_P01_or_B04": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    },
+    {
+      "id": "K01-path",
+      "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": [
+          "Чаты и каналы",
+          "Группы и каналы"
+        ],
+        "version": null
+      },
+      "payload": {
+        "query": "Сколько активных подписчиков помещается в закрытый канал сейчас? Влияют ли непринятые приглашения?",
+        "statuses": [
+          "Действует"
+        ],
+        "private": true,
+        "fault": "live",
+        "path": [
+          "Чаты и каналы",
+          "Группы и каналы"
+        ]
+      },
+      "started_at_utc": "2026-12-21T16:10:58.471112+00:00",
+      "completed_at_utc": "2026-12-21T16:11:09.019239+00:00",
+      "http_status": 200,
+      "top5": [
+        "M-05@2.0",
+        "M-04@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 2,
+      "expected_all": [
+        "M-05@2.0"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 10.55,
+      "request_id": "781df2b3-add5-4b64-94de-41139269c029",
+      "route": "local",
+      "provider": "ollama",
+      "reason": "private_mode",
+      "answer": "«С 20 октября закрытый канал пилота 0.9 вмещает до 5 000 активных подписчиков. Приглашения без принятия не расходуют этот лимит. На попытку добавить подписчика сверх предела сервер отвечает 409 channel_limit_reached. Проверка счётчика и вступление проходят в одной транзакции. Если два человека принимают приглашение одновременно при одном свободном месте, вступает только один.» [1]\n\n«Если активных подписчиков 4 999 и отправлено 30 приглашений, свободно одно место. После первого принятия счётчик станет равен 5 000. Остальным поддержка объясняет, что само приглашение не резервирует место в канале.» [2]",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s01",
+          "url": "/docs/M-05/2.0#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s05",
+          "url": "/docs/M-05/2.0#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "M-05",
+          "version": "2.0",
+          "anchor": "s04",
+          "url": "/docs/M-05/2.0#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "M-04",
+          "version": "1.2",
+          "anchor": "s02",
+          "url": "/docs/M-04/1.2#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "extractive",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "timings_ms": {
+        "local": 10422.74,
+        "total": 10459.09
+      },
+      "context_id": "c15e161f1187ff7143b7b7167ca4a5b51475653dfd74e1f0e0762b53394040de",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 668,
+      "model_metrics": {
+        "prompt_eval_count": 666,
+        "eval_count": 21,
+        "total_duration": 10343791106,
+        "selected_sources": [
+          1,
+          2
+        ],
+        "answer_mode": "extractive"
+      },
+      "fact_presence_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_checks": {
+        "active_subscriber_limit_5000": true,
+        "pending_invitations_condition": true,
+        "pending_invitations_do_not_consume_limit": true,
+        "current_M05_2_0_source": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": false,
+      "specific_date_candidates": [],
+      "manual_semantic_review": {
+        "status": "pending"
+      },
+      "generated_answer_passed": false,
+      "model_selected_quotes_passed": true,
+      "required_route_passed": true,
+      "cloud_case_passed": false
+    }
+  ],
+  "check_scope": "Automated fact presence and metadata checks; no automatic semantic or causal correctness claim.",
+  "manual_semantic_review": {
+    "status": "pending",
+    "required": true,
+    "instructions": "Review actual answers, comparisons, causal explanation, source attribution and date refusal; annotate separately."
+  },
+  "total_cases": 9,
+  "retrieval_passed": 9,
+  "route_counts": {
+    "local": 9
+  },
+  "provider_counts": {
+    "ollama": 9
+  },
+  "answers_passed": 9,
+  "fact_presence_passed": 9,
+  "generated_answers_passed": 0,
+  "model_selected_quotes_passed": 9,
+  "cloud_cases_observed": 0,
+  "cloud_cases_passed": 0,
+  "required_route_passed": true,
+  "automated_checks_passed": true
+}
