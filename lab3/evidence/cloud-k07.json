@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "started_at_utc": "2026-11-25T06:45:22.187161+00:00",
+  "completed_at_utc": "2026-11-25T06:45:26.880035+00:00",
+  "mode": "ordinary",
+  "required_route": "cloud",
+  "base_url": "http://127.0.0.1:18089",
+  "cloud_real_verified": true,
+  "cases": [
+    {
+      "id": "K07",
+      "query": "Поддерживаются ли iOS и Firefox на приёмке пилота? Уточни число и тип поддерживаемых версий браузера и статус iOS-сборки.",
+      "filters": {
+        "statuses": [
+          "Действует"
+        ],
+        "path": null,
+        "version": null
+      },
+      "payload": {
+        "query": "Поддерживаются ли iOS и Firefox на приёмке пилота? Уточни число и тип поддерживаемых версий браузера и статус iOS-сборки.",
+        "statuses": [
+          "Действует"
+        ],
+        "private": false,
+        "fault": "live"
+      },
+      "started_at_utc": "2026-11-25T06:45:22.209526+00:00",
+      "completed_at_utc": "2026-11-25T06:45:26.878186+00:00",
+      "http_status": 200,
+      "top5": [
+        "P-04@1.1",
+        "P-01@1.4",
+        "M-02@1.3",
+        "O-02@1.3",
+        "P-02@1.2"
+      ],
+      "unique_top5_passed": true,
+      "raw_card_count": 5,
+      "expected_all": [
+        "P-04@1.1"
+      ],
+      "expected_any": [],
+      "retrieval_passed": true,
+      "seconds": 4.67,
+      "request_id": "a336b332-9017-4784-b9ff-d1e3e706e057",
+      "route": "cloud",
+      "provider": "llm7.io",
+      "reason": "cloud",
+      "answer": "**iOS:** Не поддерживается на приёмке пилота. iOS проходит только исследовательское тестирование в отдельной сборке и не участвует в решении об открытии пилота [1]. Приглашения распространяются для отдельной тестовой сборки [4]. Матрица приёмки включает только веб-клиент и Android [4].\n\n**Firefox:** Поддерживается на приёмке пилота для веб-клиента. Поддерживаются **две последние стабильные основные версии** Chrome и Firefox, доступные на день релиза [1]. Фактические номера фиксирует QA в отчёте [1]. В версии 1.1 Firefox также входит в сценарии [2].",
+      "sources": [
+        {
+          "number": 1,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s01",
+          "url": "/docs/P-04/1.1#s01",
+          "status": "Действует"
+        },
+        {
+          "number": 2,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s04",
+          "url": "/docs/P-04/1.1#s04",
+          "status": "Действует"
+        },
+        {
+          "number": 3,
+          "doc_id": "P-04",
+          "version": "1.1",
+          "anchor": "s05",
+          "url": "/docs/P-04/1.1#s05",
+          "status": "Действует"
+        },
+        {
+          "number": 4,
+          "doc_id": "P-01",
+          "version": "1.4",
+          "anchor": "s02",
+          "url": "/docs/P-01/1.4#s02",
+          "status": "Действует"
+        }
+      ],
+      "answer_mode": "text",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "timings_ms": {
+        "cloud": 4198.38,
+        "total": 4590.62
+      },
+      "context_id": "13a11317841d62bb6fcd4e6b65e406f63076944b75ae90fc622500a95e926875",
+      "generation": "b2f0d318b8cefa1fcdc582c860564dd9ed9a5c2433bce62e20f7cfea596d0a26",
+      "prompt_tokens": 683,
+      "model_metrics": {},
+      "fact_presence_checks": {
+        "Firefox_supported": true,
+        "two_stable_major_versions": true,
+        "iOS_separate_test_build": true
+      },
+      "fact_presence_passed": true,
+      "answer_passed": true,
+      "real_cloud_case": true,
+      "specific_date_candidates": [],
+      "generated_answer_passed": true,
+      "model_selected_quotes_passed": false,
+      "required_route_passed": true,
+      "cloud_case_passed": true
+    }
+  ],
+  "check_scope": "Automated fact presence and metadata checks; no automatic semantic or causal correctness claim.",
+  "total_cases": 1,
+  "retrieval_passed": 1,
+  "route_counts": {
+    "cloud": 1
+  },
+  "provider_counts": {
+    "llm7.io": 1
+  },
+  "answers_passed": 1,
+  "fact_presence_passed": 1,
+  "generated_answers_passed": 1,
+  "model_selected_quotes_passed": 0,
+  "cloud_cases_observed": 1,
+  "cloud_cases_passed": 1,
+  "required_route_passed": true,
+  "automated_checks_passed": true,
+  "environment": {
+    "portal": "localhost",
+    "mcp": "Kubernetes via port-forward",
+    "model": "deepseek-v4-flash-0731-fast",
+    "cloud_timeout_seconds": 30
+  }
+}

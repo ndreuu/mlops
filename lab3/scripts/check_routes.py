@@ -99,6 +99,8 @@ async def main():
         save('generation_after_cancel',value,value['route']=='local' and value['calls']['local']==1)
     report['passed']=all(c['passed'] for c in report['cases'])
     args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    if not report['passed']:
+        raise SystemExit('One or more routing checks failed')
 
 
 asyncio.run(main())

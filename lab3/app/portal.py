@@ -20,8 +20,10 @@ logging.getLogger('mcp').setLevel(logging.WARNING)
 @asynccontextmanager
 async def lifespan(app):
     app.state.gateway=Gateway()
-    yield
-    await app.state.gateway.http.aclose()
+    try:
+        yield
+    finally:
+        await asyncio.gather(app.state.gateway.http.aclose(),app.state.gateway.cloud_http.aclose())
 
 
 app=FastAPI(title='ЛираТех · Поиск по базе знаний',lifespan=lifespan)
@@ -82,6 +84,7 @@ async def home():
 @app.get('/health')
 async def health():
     return {'status':'ready','cloud_configured':bool(os.getenv('LLM7_API_KEY')),
+            'cloud_proxy_configured':app.state.gateway.cloud_proxy_configured,
             'local_model':app.state.gateway.model,'synthetic_tests':os.getenv('ENABLE_TEST_SCENARIOS')=='true'}
 
 

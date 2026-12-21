@@ -1,0 +1,351 @@
+{
+  "cloud_real_verified": false,
+  "cloud_provider": "synthetic-cloud-mock",
+  "local_provider": "real Ollama CPU",
+  "cases": [
+    {
+      "case": "synthetic_cloud_success",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.77,
+        "total": 21.95
+      },
+      "passed": true
+    },
+    {
+      "case": "429_to_cpu",
+      "route": "local",
+      "reason": "cloud_429",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.07,
+        "local": 5838.81,
+        "total": 5867.3
+      },
+      "passed": true
+    },
+    {
+      "case": "open_circuit_skips_cloud",
+      "route": "local",
+      "reason": "circuit_open:cloud_429",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 0.01,
+        "local": 9103.35,
+        "total": 9126.89
+      },
+      "passed": true
+    },
+    {
+      "case": "cloud_recovery",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 2.01,
+        "total": 40.28
+      },
+      "passed": true
+    },
+    {
+      "case": "quota_to_cpu",
+      "route": "local",
+      "reason": "cloud_quota",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.24,
+        "local": 3275.23,
+        "total": 3307.35
+      },
+      "passed": true
+    },
+    {
+      "case": "quota_recovery",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.37,
+        "total": 40.08
+      },
+      "passed": true
+    },
+    {
+      "case": "503_to_cpu",
+      "route": "local",
+      "reason": "cloud_503",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.02,
+        "local": 3218.24,
+        "total": 3249.09
+      },
+      "passed": true
+    },
+    {
+      "case": "503_recovery",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.31,
+        "total": 38.73
+      },
+      "passed": true
+    },
+    {
+      "case": "timeout_to_cpu",
+      "route": "local",
+      "reason": "cloud_timeout",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1001.73,
+        "local": 3260.54,
+        "total": 4293.22
+      },
+      "passed": true
+    },
+    {
+      "case": "timeout_recovery",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.46,
+        "total": 28.79
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_citations_to_cpu",
+      "route": "local",
+      "reason": "cloud_invalid_answer",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.1,
+        "local": 3117.7,
+        "total": 3146.94
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_citations_recovery",
+      "route": "cloud",
+      "reason": "cloud_mock",
+      "provider": "cloud-mock",
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.28,
+        "total": 42.07
+      },
+      "passed": true
+    },
+    {
+      "case": "both_unavailable",
+      "route": "search_only",
+      "reason": "cloud_503;local_unavailable_or_timeout",
+      "provider": null,
+      "calls": {
+        "mcp": 1,
+        "cloud": 1,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "cloud": 1.19,
+        "local": 0.67,
+        "total": 31.89
+      },
+      "passed": true
+    },
+    {
+      "case": "private_mode",
+      "route": "local",
+      "reason": "private_mode",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "local": 3094.93,
+        "total": 3135.37
+      },
+      "passed": true,
+      "cloud_requests_delta": 0
+    },
+    {
+      "case": "local_only",
+      "route": "local",
+      "reason": "local_only",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "7da766ef5064873492e55190af7c161b25edadd15fcdbe183880fa97b7f245ba",
+      "timings_ms": {
+        "local": 7383.12,
+        "total": 7414.33
+      },
+      "passed": true,
+      "cloud_requests_delta": 0
+    },
+    {
+      "case": "copied_private_query",
+      "route": "local",
+      "reason": "local_only",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "04c42eaf126114e75e3ebc429a9f687831c04567677a2d70174af4cdad305587",
+      "timings_ms": {
+        "local": 10522.49,
+        "total": 10569.96
+      },
+      "passed": true,
+      "cloud_requests_delta": 0
+    },
+    {
+      "case": "no_private_markers_in_mock",
+      "passed": true,
+      "private_marker_seen": false
+    },
+    {
+      "case": "queue_full",
+      "route": "search_only",
+      "reason": "private_mode;local_queue_full",
+      "provider": null,
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 0
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "local": 0.01,
+        "total": 27.78
+      },
+      "passed": true
+    },
+    {
+      "case": "one_active_one_waiting",
+      "route": "local",
+      "reason": "private_mode",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "local": 6328.87,
+        "total": 6358.28
+      },
+      "passed": true
+    },
+    {
+      "case": "disconnect_releases_slot",
+      "passed": true,
+      "release_seconds": 0.106
+    },
+    {
+      "case": "generation_after_cancel",
+      "route": "local",
+      "reason": "private_mode",
+      "provider": "ollama",
+      "calls": {
+        "mcp": 1,
+        "cloud": 0,
+        "local": 1
+      },
+      "context_id": "1933f72df459d2cfca0d747dad0abc3d68105dc604343558127baecef5adf2e5",
+      "timings_ms": {
+        "local": 4274.55,
+        "total": 4315.21
+      },
+      "passed": true
+    }
+  ],
+  "passed": true
+}

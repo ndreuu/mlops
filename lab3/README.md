@@ -1,6 +1,10 @@
 # Лабораторная работа №3. Ollama + RAG через MCP
 
-**Реальный llm7.io не проверен:** кабинет требует пополнения для выдачи ключа. Переключение проверено отдельным облачным имитатором и реальной CPU-моделью.
+**21 декабря 2026 г.** [Поиск в Kubernetes](evidence/search-k8s.json) нашёл нужные версии в 9 из 9 случаев. В [приватном прогоне](evidence/private.json) Ollama на CPU выбрала цитаты со всеми проверяемыми фактами в 9 из 9 ответов. Портал и MCP для этого прогона работали на localhost, Ollama — в Kubernetes через port-forward. Вызовов облака не было.
+
+**25 ноября 2026 г.** [Реальный llm7.io](evidence/cloud.json) ответил на все 9 запросов с локального портала через MCP в Kubernetes. Автопроверка нашла полный набор фактов в 8 из 9 ответов. В К07 модель пропустила число поддерживаемых версий Firefox. После [уточнения](evidence/cloud-k07.json) ответила правильно. Успешный доступ к llm7.io из самого Pod этим прогоном не подтверждён.
+
+[Образ обновлённого портала](evidence/images-cloud.json). Остальные сервисы и исходные замеры от 22 ноября используют прежние образы.
 
 Команды для повторения — из каталога `lab3`. [Все результаты](evidence/summary.txt), [образы и digest](evidence/images.json), [лог push](evidence/registry.txt).
 
@@ -62,12 +66,12 @@ MCP auth: no token=401, bad Origin=403
 
 ## 3. Облачный маршрут и CPU-резерв
 
-`llm7.io → Ollama CPU → search_only`. Один поиск и снимок контекста на запрос. CPU выбирает номера источников через JSON Schema; сервер возвращает точные цитаты с проверенными ссылками.
+`llm7.io → Ollama CPU → search_only`. Один поиск и снимок контекста на запрос. Облачная модель формулирует ответ. Сервер проверяет номера источников, запрещает произвольные URL и сверяет числа с вопросом и контекстом. Эти проверки не гарантируют смысловую точность каждого утверждения. Приватные запросы и фрагменты `local_only` обрабатывает только локальный маршрут. CPU выбирает номера источников через JSON Schema; сервер возвращает точные цитаты с проверенными ссылками.
 
 ```bash
 kubectl --context=itmo-student-13 -n itmo-student-13 port-forward svc/oleinikov-lab3-cloud-mock 18085:8000
 # Портал должен быть доступен на 18083:
-python scripts/check_routes.py --corpus /path/to/knowledge-base.json --output evidence/routes.json
+python scripts/check_routes.py --corpus /path/to/knowledge-base.json --output reports/routes.json
 ```
 
 ```text
@@ -75,7 +79,7 @@ Routes: 21/21 passed (cloud mock + real CPU)
 Privacy: 3 checks, cloud requests=0
 ```
 
-[Лог сценариев](evidence/routes.json): успех, 429, quota, 503, timeout, неверные ссылки, восстановление, отказ обеих моделей, `local_only`, приватный режим, скопированный закрытый вопрос, очередь и отмена.
+[Повторный прогон с локальным имитатором и Ollama в кластере](evidence/routes-current.json), [первый прогон в Kubernetes](evidence/routes.json): успех, 429, quota, 503, timeout, неверные ссылки, восстановление, отказ обеих моделей, `local_only`, приватный режим, скопированный закрытый вопрос, очередь и отмена.
 В имитаторе пауза 1 с и фиктивный ключ; реальный ключ в него не отправляется. Исходный JSON, закрытые фрагменты и секреты в Git и образы не входят.
 
 ## 4. Поисковый портал
@@ -88,17 +92,30 @@ kubectl --context=itmo-student-13 -n itmo-student-13 port-forward svc/oleinikov-
 
 ## 5. Контрольные вопросы
 
+В К04 комитет сохранил размер пилота из-за удержания. Активация 86/120 ≈ 71,7% выше порога 70%, открытых SEV-1 не было. Целевое действие на второй неделе совершили 39/86 ≈ 45,3% при минимуме 50%. Решение и критерии можно сверить по [B-06](http://127.0.0.1:18083/docs/B-06/1.0#s01) и [P-02](http://127.0.0.1:18083/docs/P-02/1.2#s03).
+
+[Набор К01–К08 и К01 с фильтром](checks/questions.json). К02 запрашивает архив, К03 включает черновики. При проверке К08 важен отказ назвать неподтверждённую дату. К07 требует упомянуть две последние стабильные основные версии Firefox и отдельную тестовую сборку iOS. [Уточнение К07](checks/k07-followup.json) не входит в исходные девять запросов.
+
+После установки зависимостей и загрузки токенизатора можно воспроизвести сверку без сети. Скрипт заново собирает индекс и проверяет top-5, хеш каждого контекста, якоря, допустимость ответа и совпадение проверок фактов с сохранённым отчётом.
+
 ```bash
-python scripts/check_questions.py --output evidence/questions.json
+export KB="/path/to/knowledge-base.json"
+python scripts/check_generation.py
+python scripts/replay_cloud.py --corpus "$KB"
 python scripts/summary.py --evidence evidence
 ```
 
-```text
-Questions: retrieval=9/9, facts=9/9, model-selected quotes=9/9, free-form outputs=0
+При открытом порте портала результаты новых запусков записываются отдельно.
+
+```bash
+python scripts/check_questions.py --search-only --output reports/search.json
+python scripts/check_questions.py --private --required-route local --output reports/private.json
+# С действующим ключом и доступом к llm7.io для разрешённых данных
+python scripts/check_questions.py --required-route cloud --output reports/cloud.json
+python scripts/check_questions.py --required-route cloud --cases checks/k07-followup.json --output reports/k07.json
 ```
 
-[Вопросы К01–К08 + К01 с фильтром](checks/questions.json), [ответы, источники, вызовы и время](evidence/questions.json).
-Режим извлечения выбран после [предварительного прогона свободного пересказа: 1/9](evidence/free-text-baseline.json).
+Штатный профиль кластера использует `CLOUD_MODEL=default` с бюджетами 8 с на облако и 75 с на CPU. В ноябрьском прогоне использовались `deepseek-v4-flash-0731-fast` и бюджеты 30/55 с. Для повторения этого профиля задайте эти значения в ConfigMap перед развёртыванием и перезапустите портал. Первоначальные [цитаты CPU](evidence/questions.json) и [свободный пересказ CPU](evidence/free-text-baseline.json) сохранены отдельно.
 
 <details>
 <summary>Повторить сборку и развёртывание</summary>
@@ -115,11 +132,11 @@ python model/pack_model.py
 docker build --platform linux/amd64 -f model/Dockerfile -t oleinikov-ollama:lab3 .
 docker build --platform linux/amd64 -t oleinikov-rag:lab3 .
 python scripts/deploy.py \
-  --app-image docker.io/ndreuu/oleinikov-iris@sha256:a08221f670de53bd0a04c17ceae42dc917c89cd3f2ed5fad6b6e685bf8334c1a \
+  --app-image docker.io/ndreuu/oleinikov-iris@sha256:d0508de09f561ea9de229fdd180a2b0fbf5afae04f47d054ecc28221baa6a17d \
   --model-image docker.io/ndreuu/oleinikov-iris@sha256:2b7440bdd4adbdf78c51e302f89c172fcec0ffa2528cb57513ad3c0fafab0845 \
   --corpus /path/to/knowledge-base.json
 ```
 
-Когда появится llm7.io-ключ, добавить к `deploy.py` аргумент `--cloud-key-file /private/path/to/key.txt`: ключ попадёт в Kubernetes Secret, портал перезапустится. Реальный облачный запрос нужно проверить отдельно.
+Для нового окружения с llm7.io добавьте к `deploy.py` аргумент `--cloud-key-file /private/path/to/key.txt`: ключ попадёт в Kubernetes Secret, портал перезапустится. Для сети с обязательным CONNECT-прокси предусмотрен параметр `--cloud-proxy-file`. Только облачный клиент использует этот прокси. Команда развёртывания использует готовые образы по digest. Для собственной сборки опубликуйте образы в настроенном репозитории и подставьте новые digest.
 
 </details>

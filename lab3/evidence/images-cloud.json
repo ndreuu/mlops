@@ -1,0 +1,14 @@
+{
+  "model": {
+    "repository": "docker.io/ndreuu/oleinikov-iris",
+    "tag": "lab3-ollama-26bf2dec3102",
+    "digest": "sha256:2b7440bdd4adbdf78c51e302f89c172fcec0ffa2528cb57513ad3c0fafab0845",
+    "local_image_id": "sha256:26bf2dec31023cbbb0e233dd671a26c2e7cc463784dd87cb7937b6cc128eac50"
+  },
+  "app": {
+    "repository": "docker.io/ndreuu/oleinikov-iris",
+    "tag": "lab3-rag-b27634927c42",
+    "digest": "sha256:d0508de09f561ea9de229fdd180a2b0fbf5afae04f47d054ecc28221baa6a17d",
+    "local_image_id": "sha256:b27634927c424af8785540ad3ed3a658d17945abf0060570f4532a094bc98e21"
+  }
+}

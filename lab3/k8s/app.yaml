@@ -113,7 +113,9 @@ spec:
       containers:
         - name: portal
           image: ${APP_IMAGE}
-          envFrom: [{configMapRef: {name: oleinikov-lab3-config}}]
+          envFrom:
+            - configMapRef: {name: oleinikov-lab3-config}
+            - secretRef: {name: oleinikov-lab3-cloud-proxy, optional: true}
           env:
             - name: MCP_TOKEN
               valueFrom: {secretKeyRef: {name: oleinikov-lab3-mcp, key: MCP_TOKEN}}
